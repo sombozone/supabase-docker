@@ -168,6 +168,8 @@ services:
       PGRST_APP_SETTINGS_JWT_SECRET: ${JWT_SECRET}
       PGRST_APP_SETTINGS_JWT_EXP: ${JWT_EXPIRY}
     command: "postgrest"
+    ports:
+      - 3914:3000/tcp
     extra_hosts:
       - "${POSTGRES_DOMAIN}:${POSTGRES_HOST}"
 
@@ -328,6 +330,7 @@ services:
     volumes:
       - ./volumes/functions:/home/deno/functions:Z
       - ./volumes/deno:/root/.cache/deno:Z
+      # - ./supabase/config.toml:/home/deno/config.toml:Z
     extra_hosts:
       - "${POSTGRES_DOMAIN}:${POSTGRES_HOST}"
 
